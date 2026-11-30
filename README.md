@@ -1,18 +1,28 @@
 # SIDONA 
 
-Modul ini sekarang baru mencakup definisi tipe, konstruktor (`createBarang`, `createDermawan`), serta primitif dasar (`Alokasi`, `Dealokasi`, `CreateList`, `IsEmptyList`, `Print`)
+Modul ini sekarang baru mencakup definisi tipe, konstruktor (`createBarang`, `createDermawan`), serta primitif dasar (`Alokasi`, `Dealokasi`, `CreateList`, `IsEmptyList`, `Print`).
+
+### Gambaran Struktur
+
+```text
+ListDermawan (First)
+ └─> ElmDermawan [info: Dermawan | next] -> ...
+       └─ Dermawan { nik, nama, telepon, tanggal, uang, barang: ListBarang }
+                                                          └─> ElmBarang [info: Barang | next] -> ...
+                                                                └─ Barang { nama, jumlah, satuan }
+```
+
+Satu `ListDermawan` berisi simpul-simpul transaksi donasi (`ElmDermawan`). Tiap `Dermawan` menyimpan data donatur, jumlah `uang`, dan sebuah `ListBarang` (kosong/`NIL` jika hanya donasi uang). Macro `First(L)`, `info(P)`, dan `next(P)` berlaku untuk kedua list.
 
 ### Pertimbangan
 
-1. `tanggal` Disimpan sebagai `string` agar lebih singkat penulisan, plus tanggal tidak dipakai dalam fungsi-fungsi selanjutnya
-Komponen `tanggal` disimpan apa adanya sebagai `string` (misalnya notasi algoritmik tetap ringkas untuk penulisan di kertas folio.
-2. Daftar barang pada `Dermawan` dimodelkan sebagai tipe `Barang = <nama, jumlah, satuan>` yang dirangkai dalam `ListBarang` daripada teks biasa, melihat kalau misal ada beberapa barang yang ditambahkan
-3. Untuk string memakai `strcpy`, nanti di pseudocode pakai assignment biasa (misal `D.nama <- nama`), perlu konfirmasi dulu sih.
+1. `tanggal` Disimpan sebagai `string` agar lebih singkat penulisannya, plus tanggal aku lihat tidak dipakai dalam fungsi-fungsi selanjutnya;
+2. Daftar barang pada `Dermawan` dimodelkan sebagai tipe `Barang = <nama, jumlah, satuan>` yang dirangkai dalam `ListBarang` daripada teks biasa, melihat kalau misal ada beberapa barang yang ditambahkan;
+3. Untuk string memakai `strcpy`, nanti di pseudocode pakai assignment biasa (misal `D.nama <- nama` (perlu konfirmasi dulu)).
 
 Dibawah ini hanya tambahan untuk agent kalian misal mau ada saran approach, opsional aja
 
----
-
+```Markdown
 ### Saran Pendekatan & Fungsi Lanjutan (Untuk Anggota 2–5)
 
 Semua tipe di `SIDONA.h` sudah memakai macro `First(L)`, `info(P)`, dan `next(P)` yang bekerja untuk `ListBarang` maupun `ListDermawan`.
@@ -32,3 +42,4 @@ Semua tipe di `SIDONA.h` sudah memakai macro `First(L)`, `info(P)`, dan `next(P)
 - *Catatan asumsi:* tentukan aturan *tie-breaker* bila `D.uang == info(T).uang` (misalnya diarahkan ke `right(T)` agar tidak hilang).
 - **`BuildTreeFromRekap(R, &T)`**: inisialisasi `T = NIL`, lalu telusuri `R` dan panggil `AddDermawanUrut(&T, info(P))` untuk setiap simpul.
 - **`PrintInOrder(T)`** (opsional untuk uji): karena `uang` besar di kiri dan kecil di kanan, traversal InOrder (`left -> root -> right`) otomatis mencetak dermawan terurut dari donasi terbesar ke terkecil.
+```
