@@ -15,7 +15,9 @@
 #define First(L) (L).First
 #define info(P) (P)->info
 #define next(P) (P)->next
-
+/* Tambahan untuk Tree */
+#define left(P) (P)->left
+#define right(P) (P)->right
 /****************** DEFINISI TYPE BARANG & LISTBARANG ******************/
 /* Type Barang = < nama: string, jumlah: integer, satuan: string > */
 typedef struct
@@ -70,6 +72,17 @@ typedef struct
     adrDermawan First;
 } ListDermawan;
 
+/************************ DEFINISI TYPE SIMPUL & TREE *****************/
+/* Type Tree = pointer to Simpul */
+    typedef struct tSimpul *Tree;
+
+/* Type SImpul = < info : Dermawan, left:Tree, right: Tree> */
+typedef struct tSimpul
+{
+    Dermawan info;
+    Tree left;
+    Tree right;
+} Simpul;
 /************************ PROTOTYPE ADT BARANG ************************/
 /* Function createBarang(nama: string, jumlah: integer, satuan: string) -> Barang
    {Mengkonstruksi sebuah objek Barang dari nilai-nilai masukan} */
@@ -141,4 +154,15 @@ void PrintDermawan(Dermawan D);
    {Proses: Menampilkan seluruh elemen ListDermawan L dalam format tabel} */
 void PrintListDermawan(ListDermawan L);
 
+/*----------Prototype ADT  TREE ----------------*/
+/*Function Ftree(A: Dermawan, L: Tree, R: Tree) -> Tree
+    { Mengehasilkan Pohon baru dengan info A, Anak kiri L, anak kanan R} */
+Tree Ftree(Dermawan A, Tree L, Tree R);
+
+/*Procedure AddDermawanUrut(input/output T: Tree, input D:Dermawan)
+    {I.S. T dan D Terdefinisi}
+    {F.S. T bertambah 1 daun}
+    {Proses : Menambahkan D ke Posisi Terkhir jika D.Uang > info(T).Uang, atau 
+              ke kanan jika D.Uang <= info(T).uang} */
+void AddDermawanUrut(Tree *T, Dermawan D);
 #endif

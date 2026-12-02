@@ -221,3 +221,48 @@ void PrintListDermawan(ListDermawan L)
         }
     }
 }
+
+/*********************** REALISASI ADT TREE ***********************/
+/* Function Ftree(A: Dermawan, L: Tree, R: Tree) -> Tree
+   {Menghasilkan pohon baru dengan info A, anak kiri L, anak kanan R} */
+Tree Ftree(Dermawan A, Tree L, Tree R)
+{
+    // kamus lokal
+    Tree P;
+    // algoritma
+    P = (Tree)malloc(sizeof(Simpul));
+    if (P != NIL)
+    {
+        info(P) = A;
+        left(P) = L;
+        right(P) = R;
+    }
+    return P;
+}
+
+/* Procedure AddDermawanUrut(input/output T: Tree, input D: Dermawan)
+   {I.S. T dan D terdefinisi}
+   {F.S. T bertambah 1 daun}
+   {Proses: Menambahkan D ke posisi kiri jika D.uang > info(T).uang,
+            atau ke kanan jika D.uang <= info(T).uang} */
+void AddDermawanUrut(Tree *T, Dermawan D)
+{
+    // kamus lokal
+
+    // algoritma
+    if (*T == NIL)
+    {
+        *T = Ftree(D, NIL, NIL);
+    }
+    else
+    {
+        if (D.uang > info(*T).uang)
+        {
+            AddDermawanUrut(&left(*T), D);
+        }
+        else
+        {
+            AddDermawanUrut(&right(*T), D);
+        }
+    }
+}
