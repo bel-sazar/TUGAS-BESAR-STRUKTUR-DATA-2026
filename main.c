@@ -2,7 +2,7 @@
 
 #include "SIDONA.h"
 
-void PrintInOrder(Tree T) // Ini buat nampilin BTS nya, biar kita tau isinya, ga cuman asal jalan aja
+void PrintInOrder(Tree T) // Ini buat nampilin BST nya, biar kita tau isinya, ga cuman asal jalan aja
 {
     if (T != NIL)
     {
@@ -12,7 +12,7 @@ void PrintInOrder(Tree T) // Ini buat nampilin BTS nya, biar kita tau isinya, ga
     }
 }
 
-void DealokasiTree(Tree *T) // Ini buat nampilin BTS nya, biar kita tau isinya, ga cuman asal jalan aja
+void DealokasiTree(Tree *T)
 {
     if (*T != NIL)
     {
@@ -22,16 +22,16 @@ void DealokasiTree(Tree *T) // Ini buat nampilin BTS nya, biar kita tau isinya, 
         *T = NIL;
     }
 }
+
 int main(void)
 {
     // kamus lokal
     ListDermawan L;
-    ListBarang LB1, LB2, LB3;
-    Dermawan D1, D2, D3;
-    adrDermawan P1, P2, P3;
+    ListBarang LB1, LB2, LB3, LB4;
+    ListBarang LBCopy, LBTambah;
+    Dermawan D1, D2, D3, D4;
+    adrDermawan P1, P2, P3, foundD;
     adrBarang B1, B2;
-    ListBarang LB4;
-    Dermawan D4;
     Tree T;
 
     // algoritma
@@ -68,23 +68,36 @@ int main(void)
     printf("=== DATA DONASI SENARAI DERMAWAN (SIDONA) ===\n");
     PrintListDermawan(L);
 
-    /* Test PrintInOrder */
-    PrintInOrder(left(T));
-    PrintDermawan(info(T));
-    PrintInOrder(right(T));
-    
-    /* Bersihkan memori */
-    DealokasiBarang(&B1);
-    DealokasiBarang(&B2);
-    DealokasiDermawan(&P1);
-    DealokasiDermawan(&P2);
-    DealokasiDermawan(&P3);
+    /* ================= UJI BAGIAN ANGGOTA 3 (HELPER) ================= */
+    printf("\n=== UJI HELPER ANGGOTA 3 ===\n");
 
-    /* ================= UJI BAGIAN ANGGOTA 4 (BST) ================= */
+    /* Uji SearchDermawanByNIK */
+    foundD = SearchDermawanByNIK(L, "332112003");
+    printf("Cari NIK 332112003: %s\n", (foundD != NIL) ? info(foundD).nama : "Tidak ketemu");
+
+    /* Uji CopyListBarang + InsertLastBarang + MergeListBarang */
+    CopyListBarang(LB2, &LBCopy);
+    CreateListBarang(&LBTambah);
+    InsertLastBarang(&LBTambah, createBarang("beras", 30, "kg"));
+    InsertLastBarang(&LBTambah, createBarang("air mineral", 5, "dus"));
+    MergeListBarang(&LBCopy, LBTambah);
+
+    printf("Barang LB2 asli   : ");
+    PrintListBarang(LB2);
+    printf("\n");
+    printf("Barang LBCopy+Mrg : ");
+    PrintListBarang(LBCopy);
+    printf("\n");
+
+    /* Uji InsertLastDermawan */
     CreateListBarang(&LB4);
     D4 = createDermawan("337411099", "Citra Derma", "081111222333",
                         "16-12-2025", 2000000, LB4);
+    InsertLastDermawan(&L, D4);
+    printf("\n=== LIST DERMAWAN SETELAH InsertLastDermawan (D4) ===\n");
+    PrintListDermawan(L);
 
+    /* ================= UJI BAGIAN ANGGOTA 4 (BST) ================= */
     T = NIL;
     AddDermawanUrut(&T, D1); /* 1.000.000 Root */
     AddDermawanUrut(&T, D2); /* 0 Kanan Root */
@@ -93,6 +106,14 @@ int main(void)
 
     printf("\n=== UJI BST DERMAWAN (IN-ORDER: UANG TERBESAR -> TERKECIL) ===\n");
     PrintInOrder(T);
-    
+
+    /* Bersihkan memori di paling akhir */
+    DealokasiTree(&T);
+    DealokasiBarang(&B1);
+    DealokasiBarang(&B2);
+    DealokasiDermawan(&P1);
+    DealokasiDermawan(&P2);
+    DealokasiDermawan(&P3);
+
     return 0;
 }
