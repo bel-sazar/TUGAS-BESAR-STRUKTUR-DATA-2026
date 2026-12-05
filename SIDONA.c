@@ -266,3 +266,154 @@ void AddDermawanUrut(Tree *T, Dermawan D)
         }
     }
 }
+
+/*************** REALISASI HELPER REKAPITULASI ***************/
+/* Function SearchBarang(LB: ListBarang, nama: string, satuan: string) -> adrBarang
+   {Mencari elemen Barang pada LB dengan nama dan satuan yang sama;
+    mengembalikan alamat elemen jika ditemukan, atau NIL jika tidak ditemukan} */
+adrBarang SearchBarang(ListBarang LB, const char *nama, const char *satuan)
+{
+    // kamus lokal
+    adrBarang P;
+    boolean found;
+    // algoritma
+    P = First(LB);
+    found = false;
+    while (P != NIL && !found)
+    {
+        if (strcmp(info(P).nama, nama) == 0 && strcmp(info(P).satuan, satuan) == 0)
+        {
+            found = true;
+        }
+        else
+        {
+            P = next(P);
+        }
+    }
+    return P;
+}
+
+/* Procedure InsertLastBarang(input/output LB: ListBarang, input B: Barang)
+   {I.S. LB terdefinisi, mungkin kosong; B terdefinisi}
+   {F.S. Elemen baru berisi B ditambahkan sebagai elemen terakhir LB}
+   {Proses: Mengalokasikan elemen B dan menyambungkannya di akhir list LB} */
+void InsertLastBarang(ListBarang *LB, Barang B)
+{
+    // kamus lokal
+    adrBarang P, Last;
+    // algoritma
+    P = AlokasiBarang(B);
+    if (P != NIL)
+    {
+        if (IsEmptyListBarang(*LB))
+        {
+            First(*LB) = P;
+        }
+        else
+        {
+            Last = First(*LB);
+            while (next(Last) != NIL)
+            {
+                Last = next(Last);
+            }
+            next(Last) = P;
+        }
+    }
+}
+
+/* Procedure CopyListBarang(input LB1: ListBarang, output LB2: ListBarang)
+   {I.S. LB1 terdefinisi, mungkin kosong; LB2 sembarang}
+   {F.S. LB2 berisi salinan independen (deep copy) seluruh elemen LB1}
+   {Proses: Membuat LB2 kosong lalu menyalin tiap elemen LB1 ke LB2} */
+void CopyListBarang(ListBarang LB1, ListBarang *LB2)
+{
+    // kamus lokal
+    adrBarang P;
+    // algoritma
+    CreateListBarang(LB2);
+    P = First(LB1);
+    while (P != NIL)
+    {
+        InsertLastBarang(LB2, info(P));
+        P = next(P);
+    }
+}
+
+/* Procedure MergeListBarang(input/output LBTarget: ListBarang, input LBSource: ListBarang)
+   {I.S. LBTarget dan LBSource terdefinisi, mungkin kosong}
+   {F.S. Semua barang pada LBSource tergabung ke LBTarget; jika nama dan satuan
+         sudah ada maka jumlahnya dijumlahkan, jika belum ditambahkan di akhir}
+   {Proses: Menelusuri LBSource dan menggabungkan tiap elemennya ke LBTarget} */
+void MergeListBarang(ListBarang *LBTarget, ListBarang LBSource)
+{
+    // kamus lokal
+    adrBarang P, Q;
+    // algoritma
+    P = First(LBSource);
+    while (P != NIL)
+    {
+        Q = SearchBarang(*LBTarget, info(P).nama, info(P).satuan);
+        if (Q != NIL)
+        {
+            info(Q).jumlah = info(Q).jumlah + info(P).jumlah;
+        }
+        else
+        {
+            InsertLastBarang(LBTarget, info(P));
+        }
+        P = next(P);
+    }
+}
+
+/* Function SearchDermawanByNIK(L: ListDermawan, nik: string) -> adrDermawan
+   {Mencari elemen Dermawan pada L berdasarkan NIK;
+    mengembalikan alamat elemen jika ditemukan, atau NIL jika tidak ditemukan} */
+adrDermawan SearchDermawanByNIK(ListDermawan L, const char *nik)
+{
+    // kamus lokal
+    adrDermawan P;
+    boolean found;
+    // algoritma
+    P = First(L);
+    found = false;
+    while (P != NIL && !found)
+    {
+        if (strcmp(info(P).nik, nik) == 0)
+        {
+            found = true;
+        }
+        else
+        {
+            P = next(P);
+        }
+    }
+    return P;
+}
+
+/* Procedure InsertLastDermawan(input/output L: ListDermawan, input D: Dermawan)
+   {I.S. L terdefinisi, mungkin kosong; D terdefinisi}
+   {F.S. Elemen baru berisi D ditambahkan sebagai elemen terakhir L}
+   {Proses: Mengalokasikan elemen D dan menyambungkannya di akhir list L} */
+void InsertLastDermawan(ListDermawan *L, Dermawan D)
+{
+    // kamus lokal
+    adrDermawan P, Last;
+    // algoritma
+    P = AlokasiDermawan(D);
+    if (P != NIL)
+    {
+        if (IsEmptyListDermawan(*L))
+        {
+            First(*L) = P;
+        }
+        else
+        {
+            Last = First(*L);
+            while (next(Last) != NIL)
+            {
+                Last = next(Last);
+            }
+            next(Last) = P;
+        }
+    }
+}
