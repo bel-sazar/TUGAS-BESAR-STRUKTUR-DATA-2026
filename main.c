@@ -68,6 +68,14 @@ int main(void)
     printf("=== DATA DONASI SENARAI DERMAWAN (SIDONA) ===\n");
     PrintListDermawan(L);
 
+     /* ================= UJI BAGIAN ANGGOTA 2 (REKAP) ================= */
+    
+    ListDermawan R;
+    RekapDermawan(L, &R);
+    printf("\n=== UJI REKAP DERMAWAN (SATU BARIS PER NIK) ===\n");
+    PrintListDermawan(R);
+    
+    
     /* ================= UJI BAGIAN ANGGOTA 3 (HELPER) ================= */
     printf("\n=== UJI HELPER ANGGOTA 3 ===\n");
 
